@@ -1,0 +1,6 @@
+{
+  "name": "HL Sweep",
+  "description": "Motor determinista y fail-closed de trading de perpetuos en Hyperliquid L1 Mainnet con barridas de liquidez, control de latencia y calibración estadística por régimen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

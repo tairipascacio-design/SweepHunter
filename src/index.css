@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --canvas: #090807;
+    --surface: #11100e;
+    --surface-elevated: #171511;
+    --hairline: #272219;
+    --hairline-strong: #3d3424;
+    --ivory: #f4efe4;
+    --sand: #a89f8d;
+    --muted: #7a7161;
+    --brass: #c8a252;
+    --brass-bright: #e2c275;
+    --jade: #3d9a73;
+    --crimson: #c74a4a;
+    --amber: #d4963a;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ivory);
+  }
+
+  *:focus-visible {
+    outline: 1px solid var(--brass);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marco sutil Art Deco de una sola elevación con muescas finas en las esquinas */
+.deco-panel {
+  position: relative;
+  border: 1px solid var(--hairline);
+  background-color: rgba(17, 16, 14, 0.86);
+}
+
+.deco-panel-brass {
+  position: relative;
+  border: 1px solid rgba(200, 162, 82, 0.35);
+  background-color: rgba(17, 16, 14, 0.92);
+}
+
+/* Línea geométrica sutil superior de edición limitada */
+.deco-rule {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(200, 162, 82, 0.45) 20%,
+    rgba(226, 194, 117, 0.7) 50%,
+    rgba(200, 162, 82, 0.45) 80%,
+    transparent 100%
+  );
+}
+
+@keyframes toastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-enter {
+  animation: toastEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter {
+    animation: none;
+  }
+}
